@@ -1,0 +1,1 @@
+{{ define "main" }}<div class="role"><h1>{{ .Title }}</h1><div class="card"><article class="body"><ul>{{ range where .Pages "Params.moved" "!=" true }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></article></div></div>{{ end }}

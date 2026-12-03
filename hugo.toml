@@ -1,0 +1,12 @@
+baseURL = "https://nubimancy.com/"
+languageCode = "en"
+canonifyURLs = true
+title = "The Nubimancy Project"
+[pagination]
+pagerSize = 20
+[permalinks.term]
+categories = "/category/:slug/"
+[markup.goldmark.renderer]
+unsafe = true
+[outputs]
+home = ["html", "rss"]

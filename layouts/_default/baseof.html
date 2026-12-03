@@ -1,0 +1,12 @@
+{{ $mode := .Params.mode | default "real" }}<!doctype html>
+<html lang="en" class="{{ $mode }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}The Nubimancy Project{{ else }}{{ .Title }} | The Nubimancy Project{{ end }}</title>
+<meta name="description" content="{{ .Description | default "Learn Business Central and the Microsoft Cloud through fantasy stories." }}">
+{{ if in site.BaseURL "github.io" }}<meta name="robots" content="noindex">{{ end }}<link rel="canonical" href="{{ .Permalink }}"><link rel="icon" href="/img/logo.png"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/{{ $mode }}.css">
+<link rel="alternate" type="application/rss+xml" href="/index.xml" title="The Nubimancy Project"><script src="/js/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="/"><img src="/img/logo.png" alt="" width="44" height="44">The Nubimancy Project</a>
+{{ if eq $mode "lore" }}<a class="portal" href="{{ .Params.portal | default "/new-here/" }}">Step out to the real world</a>{{ else }}<a class="portal" href="{{ .Params.portal | default "/" }}">Step into the story</a>{{ end }}</div>
+<nav aria-label="Main">{{ range slice (slice "The World" "/the-world/") (slice "The Assembly" "/the-assembly/") (slice "The Fivefold Oaths" "/the-fivefold-oaths/") (slice "Roadmap" "/project-roadmap/") (slice "Project Log" "/blog/") (slice "New Here?" "/new-here/") (slice "About" "/about/") (slice "Contact" "/contact/") }}<a href="{{ index . 1 }}"{{ if or (eq $.RelPermalink (index . 1)) (and (ne (index . 1) "/") (hasPrefix $.RelPermalink (index . 1))) }} aria-current="page"{{ end }}>{{ index . 0 }}</a>{{ end }}</nav></header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer><p>The Nubimancy Project, by <a href="https://jeremyvyska.com">Jeremy Vyska</a></p><p><a href="https://github.com/Nubimancy">GitHub</a> <a href="/contact/">Contact</a> <a href="/index.xml">RSS feed</a></p></footer></body></html>

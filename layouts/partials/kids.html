@@ -1,0 +1,1 @@
+{{ if and (not .IsHome) .IsSection }}{{ with .RegularPages }}<h2>Continue the tale</h2><ul class="kids">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}{{ end }}
