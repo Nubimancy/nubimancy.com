@@ -23,7 +23,10 @@ jobs:
         run: |
           curl -fsSL -o hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.152.2/hugo_extended_0.152.2_linux-amd64.deb
           sudo dpkg -i hugo.deb
-      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Build (always https)
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: hugo --minify --baseURL "https://${BASE#*://}/"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
