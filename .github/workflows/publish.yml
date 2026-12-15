@@ -27,6 +27,8 @@ jobs:
         env:
           BASE: ${{ steps.pages.outputs.base_url }}
         run: hugo --minify --baseURL "https://${BASE#*://}/"
+      - name: Keep the old WordPress feed address working
+        run: mkdir -p public/feed && cp public/index.xml public/feed/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
